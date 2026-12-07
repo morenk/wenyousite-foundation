@@ -1,0 +1,84 @@
+{
+  "kind": "consumer-acceptance",
+  "description": "导出帖子的共享验收场景；不是 HTTP DTO、归档内容快照或可执行导出器测试。",
+  "specification": "../docs/thread-export.md",
+  "cases": [
+    {
+      "id": "export-entry-name",
+      "owners": ["web", "mobile"],
+      "given": "用户具有目标帖子的导出权限",
+      "when": "查看并激活帖子操作中的导出入口",
+      "then": ["可见入口精确显示“导出帖子”四个字", "无障碍名称表达同一操作，入口可被对应平台的辅助操作激活"]
+    },
+    {
+      "id": "export-format-selection",
+      "owners": ["web", "mobile"],
+      "given": "打开新的导出界面",
+      "when": "查看初始选中项、切换格式并准备导出",
+      "then": ["选项仅为 HTML、TXT、Markdown，默认 HTML", "没有 BOTH、ZIP 格式选项或其他内容／资源开关，没有重复说明", "不将客户端初始选择推断为服务端缺省请求语义改变"]
+    },
+    {
+      "id": "export-save-feedback",
+      "owners": ["web", "mobile"],
+      "given": "用户选择一种格式并发起导出",
+      "when": "分别覆盖连续点击、正常交接、取消保存、生成失败和显式重试",
+      "then": ["提交中不重复创建导出，状态只表达实际已知进度", "仅在平台实际可确认的阶段反馈生成／下载／保存结果，取消不报成功", "失败保留格式选择和必要错误与重试入口"]
+    },
+    {
+      "id": "export-html-offline",
+      "owners": ["backend", "web", "mobile"],
+      "given": "使用固定 Backend 契约导出含正文及获准资源的 HTML 归档",
+      "when": "解压并在断网状态打开 HTML",
+      "then": ["正文不依赖站点登录、在线前端或在线样式文件才能阅读", "逐项检查允许打包的资源以及缺失或不允许再分发资源的回退，不把远程地址当作已离线保存"]
+    },
+    {
+      "id": "export-html-content",
+      "owners": ["backend", "web", "mobile"],
+      "given": "Backend 固定语料包含现版支持的块、行内样式、对齐、颜色、字体、媒体、代码、列表和引用",
+      "when": "生成并实际打开 HTML 归档",
+      "then": ["各类内容保留可读结构和受支持样式，而非剥离标点后合并为普通文本", "字体仅作用于作者指定的正文范围，资源限制按生产者规则处理，不要求在线页面逐像素复刻"]
+    },
+    {
+      "id": "export-html-safe-static",
+      "owners": ["backend", "web", "mobile"],
+      "given": "固定语料含现有交互节点及字面 HTML／脚本样式的文本和代码",
+      "when": "离线打开归档并阅读这些节点",
+      "then": ["交互节点呈现有权查看的静态结果，不发起线上投票、回复或表单写入", "字面内容保留为可读文本，不执行用户提供的脚本"]
+    },
+    {
+      "id": "export-txt-transcript",
+      "owners": ["backend", "web", "mobile"],
+      "given": "固定帖子语料含多个分区、楼层、嵌套回复以及不可见的回复目标",
+      "when": "导出并阅读 TXT",
+      "then": ["主题、分区、楼层、回复对应关系及顺序清晰，不退化为连续正文", "不补出不可见目标的正文，媒体和交互按生产者固定样例提供可读投影"]
+    },
+    {
+      "id": "export-txt-literals",
+      "owners": ["backend", "web", "mobile"],
+      "given": "生产者语料同时包含 Markdown 结构、代码缩进、字面 #／*／>／反引号、正文换行和空行",
+      "when": "将真实导出的 TXT 与同一 Backend 提交的固定快照比对",
+      "then": ["代码和字面符号不被当成 Markdown 装饰删除", "换行、代码缩进和必要空行保留，段落、列表、引用及代码行不被合并"]
+    },
+    {
+      "id": "export-resource-boundaries",
+      "owners": ["backend", "web", "mobile"],
+      "given": "内容包含受限可见节点、许可不允许再分发的资源、外部媒体及缺失字体",
+      "when": "按当前用户权限导出并检查归档内容和资源引用",
+      "then": ["不绕过权限或许可，不打包鉴权凭据，不为离线呈现私自抓取外部资源", "不能随包提供的资源按 Backend 规则保留可读回退或说明，不静默丢失内容", "缺失或未获许可的字体回退系统字体并保留原文，不另建 Foundation 字体资源库"]
+    },
+    {
+      "id": "export-legacy-compatibility",
+      "owners": ["backend", "web", "mobile"],
+      "given": "新界面仅展示三种格式，已有消费者仍发送旧请求或 BOTH",
+      "when": "运行 Backend 固定的旧版、缺省及 BOTH 回归，并检查新格式归档",
+      "then": ["旧版请求、服务端缺省和 BOTH 原有语义保持兼容，不因隐藏控件移除字段", "ZIP 归档与 Markdown 能力保留，客户端回滚不要求删除历史归档或协议"]
+    },
+    {
+      "id": "export-platform-accessibility",
+      "owners": ["web", "mobile"],
+      "given": "Web 的键盘、明暗和窄屏环境，以及 Mobile 的安全区和系统保存流程",
+      "when": "选择格式、提交、处理结果并关闭界面",
+      "then": ["Web 保持键盘可用性和原有信息密度，不以共享规范强行单列化桌面界面", "Mobile 保留 48dp 触控、安全区、单列布局和系统保存行为", "必要标签、状态、错误与无障碍信息不因文案精简而删除"]
+    }
+  ]
+}
