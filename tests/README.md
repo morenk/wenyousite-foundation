@@ -1,5 +1,11 @@
 # 共享验收用例
 
+## 导出帖子
+
+`pnpm test:thread-export` 纳入 `pnpm check`，检查 [11 项固定验收用例](thread-export-semantics-fixtures.json)的稳定 ID、前置条件／动作／观察结果、责任归属及[规范矩阵](../docs/thread-export.md#跨仓验收)双向关联。用例只描述共享体验，不是 HTTP DTO、Markdown 解析规则或导出内容快照；静态检查不证明 HTML／TXT 导出、浏览器下载或 Android 系统保存通过。
+
+Backend 精确 SHA、API 契约版本和生产者固定样例须由治理交接后再接入；两端在真实实现测试中引用用例 ID，并分别提供归档、离线阅读与平台保存证据。Mobile 的 `ThreadArchiveFormat` 属于其自身应用层，不在 Foundation Flutter 包内；本次不新增运行时依赖，不要求 Foundation 发版。Windows Mobile 验证、隔离写入和负责人画面验收仍遵循原有门禁。
+
 ## 动效与加载语义
 
 `pnpm test:motion` 纳入 `pnpm check`。它核对正式 `v7.6.0` 的 motion／feedback／overlays 摘要、Web Token／导出与 Flutter 时长对机器事实源的一致性，检查 [20 项固定用例](motion-semantics-fixtures.json)的唯一 ID、契约引用、两端责任、证据类型及[文档矩阵](../docs/motion.md)双向关联。摘要对选定子树递归按对象键排序后 JSON 序列化再计算 SHA-256，数组保留顺序；这是正式来源的回归基线，不是第二套运行时数值。
