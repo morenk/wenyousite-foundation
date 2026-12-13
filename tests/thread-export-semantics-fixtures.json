@@ -2,9 +2,11 @@
   "kind": "consumer-acceptance",
   "description": "导出帖子的共享验收场景；不是 HTTP DTO、归档内容快照或可执行导出器测试。",
   "specification": "../docs/thread-export.md",
+  "source": "./fixtures/thread-export/source.json",
   "cases": [
     {
       "id": "export-entry-name",
+      "producerFixturePointers": ["/entryLabel"],
       "owners": ["web", "mobile"],
       "given": "用户具有目标帖子的导出权限",
       "when": "查看并激活帖子操作中的导出入口",
@@ -12,13 +14,15 @@
     },
     {
       "id": "export-format-selection",
+      "producerFixturePointers": ["/clientDefault", "/formats"],
       "owners": ["web", "mobile"],
       "given": "打开新的导出界面",
       "when": "查看初始选中项、切换格式并准备导出",
-      "then": ["选项仅为 HTML、TXT、Markdown，默认 HTML", "没有 BOTH、ZIP 格式选项或其他内容／资源开关，没有重复说明", "不将客户端初始选择推断为服务端缺省请求语义改变"]
+      "then": ["选项仅为 HTML、TXT、Markdown，默认 HTML 并显式发送 format=HTML", "没有 BOTH、ZIP 格式选项或其他常驻内容／资源开关，没有重复说明", "不将客户端初始选择推断为服务端缺省请求语义改变"]
     },
     {
       "id": "export-save-feedback",
+      "producerReferencePaths": ["docs/thread-export.md", "src/threads/thread-export.service.spec.ts"],
       "owners": ["web", "mobile"],
       "given": "用户选择一种格式并发起导出",
       "when": "分别覆盖连续点击、正常交接、取消保存、生成失败和显式重试",
@@ -26,6 +30,7 @@
     },
     {
       "id": "export-html-offline",
+      "producerReferencePaths": ["docs/thread-export.md", "src/threads/thread-export.archive.spec.ts", "src/threads/thread-export-font.service.spec.ts"],
       "owners": ["backend", "web", "mobile"],
       "given": "使用固定 Backend 契约导出含正文及获准资源的 HTML 归档",
       "when": "解压并在断网状态打开 HTML",
@@ -33,13 +38,15 @@
     },
     {
       "id": "export-html-content",
+      "producerReferencePaths": ["src/threads/thread-export-renderer.spec.ts", "src/threads/thread-export.archive.spec.ts"],
       "owners": ["backend", "web", "mobile"],
-      "given": "Backend 固定语料包含现版支持的块、行内样式、对齐、颜色、字体、媒体、代码、列表和引用",
+      "given": "Backend 已提交的渲染／归档测试含现版支持的块、行内样式、对齐、颜色、字体、媒体、代码、列表和引用",
       "when": "生成并实际打开 HTML 归档",
       "then": ["各类内容保留可读结构和受支持样式，而非剥离标点后合并为普通文本", "字体仅作用于作者指定的正文范围，资源限制按生产者规则处理，不要求在线页面逐像素复刻"]
     },
     {
       "id": "export-html-safe-static",
+      "producerReferencePaths": ["src/threads/thread-export-renderer.spec.ts", "src/threads/thread-export.archive.spec.ts"],
       "owners": ["backend", "web", "mobile"],
       "given": "固定语料含现有交互节点及字面 HTML／脚本样式的文本和代码",
       "when": "离线打开归档并阅读这些节点",
@@ -47,6 +54,7 @@
     },
     {
       "id": "export-txt-transcript",
+      "producerReferencePaths": ["src/threads/thread-export.archive.spec.ts", "scripts/thread-export.integration.ts"],
       "owners": ["backend", "web", "mobile"],
       "given": "固定帖子语料含多个分区、楼层、嵌套回复以及不可见的回复目标",
       "when": "导出并阅读 TXT",
@@ -54,13 +62,15 @@
     },
     {
       "id": "export-txt-literals",
+      "producerReferencePaths": ["src/threads/thread-export-renderer.spec.ts"],
       "owners": ["backend", "web", "mobile"],
       "given": "生产者语料同时包含 Markdown 结构、代码缩进、字面 #／*／>／反引号、正文换行和空行",
-      "when": "将真实导出的 TXT 与同一 Backend 提交的固定快照比对",
-      "then": ["代码和字面符号不被当成 Markdown 装饰删除", "换行、代码缩进和必要空行保留，段落、列表、引用及代码行不被合并"]
+      "when": "将真实导出的 TXT 与同一 Backend 提交的渲染测试断言比对，不把仅含协议选项的 JSON 夹具当正文快照",
+      "then": ["代码和字面符号不被当成 Markdown 装饰删除，邀请令牌仍按安全规则脱敏", "换行、代码缩进和必要空行保留，段落、列表、引用及代码行不被合并"]
     },
     {
       "id": "export-resource-boundaries",
+      "producerReferencePaths": ["docs/thread-export.md", "src/threads/thread-export.archive.spec.ts", "src/threads/thread-export-font.service.spec.ts", "scripts/thread-export.integration.ts"],
       "owners": ["backend", "web", "mobile"],
       "given": "内容包含受限可见节点、许可不允许再分发的资源、外部媒体及缺失字体",
       "when": "按当前用户权限导出并检查归档内容和资源引用",
@@ -68,10 +78,12 @@
     },
     {
       "id": "export-legacy-compatibility",
+      "producerFixturePointers": ["/serverDefault", "/contentType", "/formats"],
+      "producerReferencePaths": ["src/threads/thread-export.archive.spec.ts", "scripts/thread-export.integration.ts"],
       "owners": ["backend", "web", "mobile"],
       "given": "新界面仅展示三种格式，已有消费者仍发送旧请求或 BOTH",
       "when": "运行 Backend 固定的旧版、缺省及 BOTH 回归，并检查新格式归档",
-      "then": ["旧版请求、服务端缺省和 BOTH 原有语义保持兼容，不因隐藏控件移除字段", "ZIP 归档与 Markdown 能力保留，客户端回滚不要求删除历史归档或协议"]
+      "then": ["旧版请求与默认选项兼容，省略 format 仍为 BOTH，仅含 md 与 txt，不附带 HTML", "所有格式均返回 application/zip，Markdown 能力保留，客户端回滚不要求删除历史归档或协议"]
     },
     {
       "id": "export-platform-accessibility",
@@ -79,6 +91,23 @@
       "given": "Web 的键盘、明暗和窄屏环境，以及 Mobile 的安全区和系统保存流程",
       "when": "选择格式、提交、处理结果并关闭界面",
       "then": ["Web 保持键盘可用性和原有信息密度，不以共享规范强行单列化桌面界面", "Mobile 保留 48dp 触控、安全区、单列布局和系统保存行为", "必要标签、状态、错误与无障碍信息不因文案精简而删除"]
+    },
+    {
+      "id": "export-media-limit-retry",
+      "producerFixturePointers": ["/retryCases"],
+      "producerReferencePaths": ["docs/thread-export.md", "src/threads/thread-export.service.spec.ts"],
+      "owners": ["backend", "web", "mobile"],
+      "given": "分别收到生产者四项重试夹具中的 HTTP 状态／业务码组合，以及其他非 413 状态配 41301 的不匹配组合",
+      "when": "检查失败后的操作并显式选择不含图片重试",
+      "then": ["仅 HTTP 413 且 code=41301 显示“不含图片重试”，不按消息或单一状态判断，不自动降级", "显式重试只把原请求的 includeMedia 改为 false，格式、其余选项和能力声明保持", "普通 code=413、413／40000 及 429／42900 均不显示该操作，429 保留等待提示；严格错误码解码需覆盖源枚举未列出 413 的情况"]
+    },
+    {
+      "id": "export-identity-sources",
+      "producerReferencePaths": ["docs/thread-export.md", "src/threads/thread-export.archive.spec.ts", "scripts/thread-export.integration.ts"],
+      "owners": ["backend", "web", "mobile"],
+      "given": "已发布帖子 OWNER／COLLABORATOR 请求包含历史身份及邀请内容的归档，分别声明和省略 Markdown v6",
+      "when": "检查 identity-sources.json 与普通阅读文件，并覆盖未授权、拉黑、软删除及未发布内容",
+      "then": ["v6 才可附带身份源码清单，历史源码／快照与当前身份阅读投影分离，不扩大可见范围", "邀请令牌在源清单及阅读文件始终脱敏，保留历史身份提醒，阅读副本不得回写正文", "离线快照不是可远程撤回的数据，不把后续内容变化或字体撤回描述为已删除本地文件"]
     }
   ]
 }

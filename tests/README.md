@@ -2,9 +2,13 @@
 
 ## 导出帖子
 
-`pnpm test:thread-export` 纳入 `pnpm check`，检查 [11 项固定验收用例](thread-export-semantics-fixtures.json)的稳定 ID、前置条件／动作／观察结果、责任归属及[规范矩阵](../docs/thread-export.md#跨仓验收)双向关联。用例只描述共享体验，不是 HTTP DTO、Markdown 解析规则或导出内容快照；静态检查不证明 HTML／TXT 导出、浏览器下载或 Android 系统保存通过。
+`pnpm test:thread-export` 纳入 `pnpm check`，检查 [13 项固定验收用例](thread-export-semantics-fixtures.json)的稳定 ID、前置条件／动作／观察结果、责任归属、生产者引用及[规范矩阵](../docs/thread-export.md#跨仓验收)双向关联。保留原 11 个 ID，新增图片超限条件重试与 v6 身份源边界。用例只描述共享体验，静态检查不证明 HTML／TXT 导出、浏览器下载或 Android 系统保存通过。
 
-Backend 精确 SHA、API 契约版本和生产者固定样例须由治理交接后再接入；两端在真实实现测试中引用用例 ID，并分别提供归档、离线阅读与平台保存证据。Mobile 的 `ThreadArchiveFormat` 属于其自身应用层，不在 Foundation Flutter 包内；本次不新增运行时依赖，不要求 Foundation 发版。Windows Mobile 验证、隔离写入和负责人画面验收仍遵循原有门禁。
+固定 Backend 完整实现 `74385a5dfbf79c25308f1d3ab027ad25bd5d0785`（API `5.45.0-dev.20261207.1`），[来源清单](fixtures/thread-export/source.json)记录原字节夹具、规范镜像、OpenAPI 最小投影与生产者测试引用的字节数／SHA-256。投影以 JSON Pointer 为键、完整原值为值，按 UTF-8、两空格缩进、末尾换行保存，覆盖导出 operation 的 Schema／响应头／认证引用；不是可发布 OpenAPI。检查涵盖三项选择、服务端 BOTH、ZIP、旧选项默认、四项重试矩阵及来源漂移反向用例。
+
+在具有这两个 Backend 提交的本地仓库执行 `pnpm check:thread-export-source -- <Backend仓库路径>`，只读 Git 逐字节对照镜像／投影和测试引用，确认契约提交 `56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8` 至实现的 OpenAPI／协议夹具不变；不读取未提交源码，不连接服务或写业务数据。普通 `pnpm check` 只运行离线镜像检查。协议夹具不含正文快照；渲染／归档／字体及集成测试仅保留精确源码引用，未在 Foundation 运行。通用 code=413 不在源 BusinessErrorCode 枚举中的差异已在共享规范登记，不将其错误归入图片重试。
+
+两端继续在真实实现测试中引用用例 ID，并提供归档、离线阅读与平台保存证据。Mobile 的 `ThreadArchiveFormat` 属于其自身应用层，不在 Foundation Flutter 包内；本次不新增运行时依赖，不要求 Foundation 发版。Windows Mobile 验证、隔离写入和负责人画面验收仍遵循原有门禁。
 
 ## 动效与加载语义
 
