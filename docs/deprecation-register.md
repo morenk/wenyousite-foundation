@@ -1,5 +1,11 @@
 # Foundation 兼容登记
 
+## 站务通知与维护公告
+
+- [收件与公告验收](notifications.md#两端验收)沿用正式 `v7.6.0` 的通知分组和未知事件处理。Backend [HTTP 契约](https://github.com/morenk/wenyousite-backend/blob/727cd5f08c6d6547a1beee2f2ac8a484632f4658/contracts/openapi.json) `5.45.0-dev.20261215.2` 补充可选标题、计划来源和当前公告，保留原正文、目标对象与推送协议。
+- Web 和 Flutter 兼容无标题、无目标及无公告的旧响应。旧客户端可忽略新增字段。客户端回退时保留兼容后端和投递记录，不重发消息，不按当前受众重算历史人数。
+- 本次只补充共享文档和验收条件。Foundation 机器契约、生成物与版本不变，无弃用、删除或数据迁移。
+
 ## 全项目动效与加载规范补全
 
 - [共享动效规范](motion.md)沿用正式 `v7.6.0` 的 motion、feedback、overlays 语义，补充加载／真实进度、内容揭示、转场、资源就绪、末段性能、并发取消和无障碍验收。本次不改变机器字段、状态枚举、公开 API、数值、包版本或 Backend 协议，无弃用、数据迁移及兼容删除。

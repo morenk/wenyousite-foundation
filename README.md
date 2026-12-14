@@ -11,7 +11,7 @@
 - [主题帖正文字体](docs/thread-fonts.md)
 - [图标目录与治理](docs/icons.md)
 - [核心元素系统](docs/elements.md)
-- [通知分组契约](docs/notifications.md)
+- [通知分组、站务通知与维护公告](docs/notifications.md)
 - [后台预览与移动端更新说明](docs/mobile-releases.md)
 - [字体后台上传与列表管理](docs/thread-font-admin.md)
 - [公开 APP 下载与兼容更新](docs/app-downloads.md)
