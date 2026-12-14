@@ -1,5 +1,9 @@
 # 共享验收用例
 
+## 站务通知与维护公告
+
+[两端验收](../docs/notifications.md#两端验收)引用 Backend 已提交的脱敏样本，文件 SHA-256 为 `2b6cc824fb9aac8d08189de6d78defe4f542bd68662751a4df42f36ad84f2fab`。Web 和 Flutter 各自通过生成类型核对样本并验证页面交互。Foundation 的 `pnpm check` 只校验原有分组及生成物，不运行消费端。
+
 ## 动效与加载语义
 
 `pnpm test:motion` 纳入 `pnpm check`。它核对正式 `v7.6.0` 的 motion／feedback／overlays 摘要、Web Token／导出与 Flutter 时长对机器事实源的一致性，检查 [20 项固定用例](motion-semantics-fixtures.json)的唯一 ID、契约引用、两端责任、证据类型及[文档矩阵](../docs/motion.md)双向关联。摘要对选定子树递归按对象键排序后 JSON 序列化再计算 SHA-256，数组保留顺序；这是正式来源的回归基线，不是第二套运行时数值。
