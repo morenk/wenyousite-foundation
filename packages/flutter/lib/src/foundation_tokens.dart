@@ -7,24 +7,24 @@ abstract final class WenyouFoundationVersion {
 }
 
 abstract final class WenyouFoundationPalette {
-  static const Color background = Color(0xFFFFFFFF);
-  static const Color foreground = Color(0xFF342F3E);
+  static const Color background = Color(0xFFFCFAFB);
+  static const Color foreground = Color(0xFF302B38);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color primary = Color(0xFFF3C6DD);
-  static const Color onPrimary = Color(0xFF704C65);
-  static const Color actionPrimary = Color(0xFFF3C6DD);
-  static const Color onActionPrimary = Color(0xFF704C65);
+  static const Color onPrimary = Color(0xFF65354F);
+  static const Color actionPrimary = Color(0xFF8A426C);
+  static const Color onActionPrimary = Color(0xFFFFFFFF);
   static const Color brandStrong = Color(0xFF704C65);
   static const Color secondary = Color(0xFFC7CCFF);
   static const Color onSecondary = Color(0xFF4B527C);
-  static const Color muted = Color(0xFFF7F5F8);
-  static const Color mutedForeground = Color(0xFF6D6775);
-  static const Color accent = Color(0xFFF7DBEA);
-  static const Color onAccent = Color(0xFF68455D);
+  static const Color muted = Color(0xFFF5F2F5);
+  static const Color mutedForeground = Color(0xFF5F5867);
+  static const Color accent = Color(0xFFFAEBF1);
+  static const Color onAccent = Color(0xFF713E5B);
   static const Color like = Color(0xFFD81B60);
   static const Color bookmark = Color(0xFFB77900);
   static const Color border = Color(0xFFE8E3EB);
-  static const Color input = Color(0xFFDCD5E0);
+  static const Color input = Color(0xFF918695);
   static const Color destructive = Color(0xFF8A3F50);
   static const Color onDestructive = Color(0xFFFFFFFF);
   static const Color destructiveSoft = Color(0xFFF8D2D8);
@@ -43,24 +43,24 @@ abstract final class WenyouFoundationPalette {
 }
 
 abstract final class WenyouFoundationDarkPalette {
-  static const Color background = Color(0xFF17131C);
-  static const Color foreground = Color(0xFFF2EDF4);
-  static const Color surface = Color(0xFF211B27);
-  static const Color primary = Color(0xFF4D3141);
-  static const Color onPrimary = Color(0xFFFFD5E9);
-  static const Color actionPrimary = Color(0xFF935879);
-  static const Color onActionPrimary = Color(0xFFFFF0F6);
+  static const Color background = Color(0xFF19161D);
+  static const Color foreground = Color(0xFFF3EEF3);
+  static const Color surface = Color(0xFF231F29);
+  static const Color primary = Color(0xFF543348);
+  static const Color onPrimary = Color(0xFFFFE0EE);
+  static const Color actionPrimary = Color(0xFFEAB2CE);
+  static const Color onActionPrimary = Color(0xFF391B30);
   static const Color brandStrong = Color(0xFFE6A4C6);
   static const Color secondary = Color(0xFF5C649B);
   static const Color onSecondary = Color(0xFFF0F1FF);
-  static const Color muted = Color(0xFF2A232F);
-  static const Color mutedForeground = Color(0xFFB8AEBC);
-  static const Color accent = Color(0xFF3B2936);
-  static const Color onAccent = Color(0xFFF4C4DC);
+  static const Color muted = Color(0xFF302A35);
+  static const Color mutedForeground = Color(0xFFC0B6C5);
+  static const Color accent = Color(0xFF402C39);
+  static const Color onAccent = Color(0xFFF4C8DE);
   static const Color like = Color(0xFFFF6FA9);
   static const Color bookmark = Color(0xFFE9BE64);
   static const Color border = Color(0xFF4A404F);
-  static const Color input = Color(0xFF706474);
+  static const Color input = Color(0xFF877A8D);
   static const Color destructive = Color(0xFFF28FA5);
   static const Color onDestructive = Color(0xFF2A1018);
   static const Color destructiveSoft = Color(0xFF43222C);

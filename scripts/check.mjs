@@ -455,18 +455,26 @@ for (const [mode, palette] of themePalettes) {
     [palette.successSoft, palette.success, "successSoft/success"],
     [palette.warningSoft, palette.warning, "warningSoft/warning"],
     [palette.infoSoft, palette.info, "infoSoft/info"],
-    [palette.background, palette.foreground, "background/foreground"],
-    [palette.background, palette.mutedForeground, "background/mutedForeground"],
   ]) {
     if (contrast(surface, foreground) < contract.accessibility.contrast.normalText) {
       failures.push(`${mode} ${label} 未达到普通文字对比度要求`);
     }
   }
-  if (mode === "dark" && contrast(palette.surface, palette.input) < contract.accessibility.contrast.nonText) {
-    failures.push(`${mode} surface/input 未达到控件边界对比度要求`);
+  // 主按钮经常紧邻选中标签。正文、辅助信息与键盘焦点也会出现在柔和表面上。
+  for (const base of ["background", "surface", "muted", "accent", "primary"]) {
+    for (const text of ["foreground", "mutedForeground", "brandStrong"]) {
+      if (contrast(palette[base], palette[text]) < contract.accessibility.contrast.normalText) {
+        failures.push(`${mode} ${base}/${text} 未达到普通文字对比度要求`);
+      }
+    }
+    if (contrast(palette[base], palette.actionPrimary) < contract.accessibility.contrast.nonText) {
+      failures.push(`${mode} ${base}/actionPrimary 未达到强操作边界对比度要求`);
+    }
   }
-  if (mode === "dark" && contrast(palette.surface, palette.actionPrimary) < contract.accessibility.contrast.nonText) {
-    failures.push("dark surface/actionPrimary 未达到强操作边界对比度要求");
+  for (const base of ["background", "surface", "muted"]) {
+    if (contrast(palette[base], palette.input) < contract.accessibility.contrast.nonText) {
+      failures.push(`${mode} ${base}/input 未达到控件边界对比度要求`);
+    }
   }
 }
 
