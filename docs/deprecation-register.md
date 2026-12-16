@@ -1,5 +1,10 @@
 # Foundation 兼容登记
 
+## 等级徽标色阶（7.6.1）
+
+- 两端保留 `mist`、`peach`、`rose`、`coral`、`berry` 五个兼容标识与现有 CSS 变量、TypeScript 类型和 Flutter 接口。无需迁移等级数据或修改协议。
+- `levelFill` 保持 `current-level-tier`。升级时核对经验条填充取自[当前档前景色](elements.md#元数据元素)，边框与底色只服务于徽标。回退时恢复消费端原样式并重新锁定 `v7.6.0`，不改写正式 Tag。
+
 ## 全项目动效与加载规范补全
 
 - [共享动效规范](motion.md)沿用正式 `v7.6.0` 的 motion、feedback、overlays 语义，补充加载／真实进度、内容揭示、转场、资源就绪、末段性能、并发取消和无障碍验收。本次不改变机器字段、状态枚举、公开 API、数值、包版本或 Backend 协议，无弃用、数据迁移及兼容删除。

@@ -1,6 +1,6 @@
 {
   "name": "@wenyousite/foundation",
-  "version": "7.6.0",
+  "version": "7.6.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -80,7 +80,8 @@
   ],
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "check": "node scripts/check.mjs && node scripts/generate.mjs --check && pnpm test:formatting && pnpm test:audio && pnpm test:text-color && pnpm test:text-font && pnpm test:font-admin && pnpm test:motion",
+    "check": "node scripts/check.mjs && node scripts/generate.mjs --check && pnpm test:formatting && pnpm test:audio && pnpm test:text-color && pnpm test:text-font && pnpm test:font-admin && pnpm test:motion && pnpm test:level-badge",
+    "test:level-badge": "node --test tests/level-badge.test.mjs",
     "test:motion": "node --test tests/motion.test.mjs",
     "test:audio": "node --test tests/audio.test.mjs",
     "test:formatting": "node --test tests/formatting.test.mjs",

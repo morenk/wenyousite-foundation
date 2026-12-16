@@ -62,8 +62,9 @@ Flutter Quill 编辑态的行内代码是明确的平台渲染例外：字体、
 
 - Badge 只有 `default` 与 `compact` 两种尺寸，tone 固定为 `neutral`、`brand`、`success`、`warning`、`danger`、`info`；所有 tone 复用既有色对。
 - 主题标签是可点击浏览入口，只以 `#` 与 `brandStrong` 粉色文字提供常驻视觉线索，不使用底色、描边、圆角或胶囊包裹；悬停增加下划线，键盘焦点环保持可见。Web 命中高度不小于 32px，Flutter 不小于 48dp。标签不借用仅属于点赞状态的 `like` 专色。
-- 等级固定为 `Lv.N`，使用紧凑圆角和 utility 数字。Lv.1 为雾灰，Lv.2–3 为杏桃，Lv.4–5 为玫瑰，Lv.6–7 为珊瑚，Lv.8–9 为深莓实心白字；色彩从低到高提高彩度与强调度，但文字始终是等级的非色彩线索。未来更高等级沿用最高档，无效等级不渲染。
-- 等级经验进度的填充跟随当前等级档，轨道保持中性。普通进度、上传和等待不能借用等级色。
+- 等级采用紧凑圆角和 utility 数字，始终显示 `Lv.N`。五档依次覆盖 1、2–3、4–5、6–7、8–9 级。未来更高等级沿用最高档，无效等级不渲染。
+- 浅色主题从灰白逐档转到浅粉，深色主题从灰紫逐档转到柔和的暗粉。文字、底色与描边一起过渡，6 级与最高档都保持当前主题的明暗关系。历史标识 `mist`、`peach`、`rose`、`coral`、`berry` 仅供兼容，实际用色按当前主题的等级契约读取。
+- 等级经验条使用当前档的 `foreground` 填充，轨道为 `muted`。徽标文字与底色的对比度至少为 4.5∶1，经验条填充与轨道至少为 3∶1。普通进度、上传和等待不使用等级色。
 - 身份角色按职责分层：楼主和站务使用品牌 tone，协作者使用 info，玩家与普通成员保持 neutral。头像缺失或加载失败使用首个可读字符，匿名或失效身份使用中性用户图标。
 - 邮箱是否验证不属于身份展示：列表、详情和个人资料不显示徽标或状态；账号安全入口与受限操作引导由认证业务保留。
 - 置顶/新内容使用品牌 tone，私密/锁定使用 warning，归档/失效使用 neutral，封禁/错误使用 danger。收入可用 success，正常支出保持普通前景色。
@@ -74,7 +75,7 @@ Flutter Quill 编辑态的行内代码是明确的平台渲染例外：字体、
 
 - Web/TypeScript：`@wenyousite/foundation/elements` 导出元素样式、五档等级解析、身份/状态/经济 tone、平台 profile 与相关类型。
 - Web/CSS：`web/tokens.css` 导出 `--element-*`。
-- Flutter：`WenyouElementContract`、`WenyouLevelContract` 与 `WenyouIdentityContract` 导出移动端等价语义。
+- Flutter：`WenyouElementContract`、`WenyouLevelContract`、`WenyouDarkLevelContract` 与 `WenyouIdentityContract` 导出移动端等价语义。
 
 ## 作者文字颜色
 
