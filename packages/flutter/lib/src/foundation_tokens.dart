@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 abstract final class WenyouFoundationVersion {
-  static const String value = '7.6.0';
+  static const String value = '7.6.1';
   static const int schema = 3;
 }
 
@@ -254,11 +254,11 @@ class WenyouLevelTier {
 
 abstract final class WenyouLevelContract {
   static const List<WenyouLevelTier> tiers = <WenyouLevelTier>[
-    WenyouLevelTier(id: 'mist', minimum: 1, maximum: 1, foreground: Color(0xFF6D6775), surface: Color(0xFFF7F5F8), border: Color(0xFFE8E3EB)),
-    WenyouLevelTier(id: 'peach', minimum: 2, maximum: 3, foreground: Color(0xFF765346), surface: Color(0xFFFBE9E2), border: Color(0xFFF2CFC3)),
-    WenyouLevelTier(id: 'rose', minimum: 4, maximum: 5, foreground: Color(0xFF784653), surface: Color(0xFFF8D9DF), border: Color(0xFFEEBBC5)),
-    WenyouLevelTier(id: 'coral', minimum: 6, maximum: 7, foreground: Color(0xFF5F2935), surface: Color(0xFFEE9AAA), border: Color(0xFFD96F84)),
-    WenyouLevelTier(id: 'berry', minimum: 8, maximum: 9, foreground: Color(0xFFFFFFFF), surface: Color(0xFF922F50), border: Color(0xFF7B2442)),
+    WenyouLevelTier(id: 'mist', minimum: 1, maximum: 1, foreground: Color(0xFF676570), surface: Color(0xFFF5F5F7), border: Color(0xFFE3E2E7)),
+    WenyouLevelTier(id: 'peach', minimum: 2, maximum: 3, foreground: Color(0xFF735F6C), surface: Color(0xFFF7F2F5), border: Color(0xFFE9DDE3)),
+    WenyouLevelTier(id: 'rose', minimum: 4, maximum: 5, foreground: Color(0xFF7E5868), surface: Color(0xFFFAEEF2), border: Color(0xFFEFD8E0)),
+    WenyouLevelTier(id: 'coral', minimum: 6, maximum: 7, foreground: Color(0xFF895165), surface: Color(0xFFFCE9EF), border: Color(0xFFF4D2DD)),
+    WenyouLevelTier(id: 'berry', minimum: 8, maximum: 9, foreground: Color(0xFF944962), surface: Color(0xFFFFE4EC), border: Color(0xFFFACDDA)),
   ];
   static WenyouLevelTier? resolve(int level) {
     if (level < 1) return null;
@@ -271,11 +271,11 @@ abstract final class WenyouLevelContract {
 
 abstract final class WenyouDarkLevelContract {
   static const List<WenyouLevelTier> tiers = <WenyouLevelTier>[
-    WenyouLevelTier(id: 'mist', minimum: 1, maximum: 1, foreground: Color(0xFFB8AEBC), surface: Color(0xFF2A232F), border: Color(0xFF4A404F)),
-    WenyouLevelTier(id: 'peach', minimum: 2, maximum: 3, foreground: Color(0xFFE6B9A8), surface: Color(0xFF3A2926), border: Color(0xFF68483F)),
-    WenyouLevelTier(id: 'rose', minimum: 4, maximum: 5, foreground: Color(0xFFF0B0C0), surface: Color(0xFF43272F), border: Color(0xFF754151)),
-    WenyouLevelTier(id: 'coral', minimum: 6, maximum: 7, foreground: Color(0xFFFFD6DE), surface: Color(0xFF713847), border: Color(0xFFA95A6C)),
-    WenyouLevelTier(id: 'berry', minimum: 8, maximum: 9, foreground: Color(0xFFFFF0F6), surface: Color(0xFF8E3F62), border: Color(0xFFC7678F)),
+    WenyouLevelTier(id: 'mist', minimum: 1, maximum: 1, foreground: Color(0xFFBEBBC5), surface: Color(0xFF2B2930), border: Color(0xFF45424C)),
+    WenyouLevelTier(id: 'peach', minimum: 2, maximum: 3, foreground: Color(0xFFCDB9C4), surface: Color(0xFF322A32), border: Color(0xFF50444F)),
+    WenyouLevelTier(id: 'rose', minimum: 4, maximum: 5, foreground: Color(0xFFDCB7C4), surface: Color(0xFF392B34), border: Color(0xFF5B4652)),
+    WenyouLevelTier(id: 'coral', minimum: 6, maximum: 7, foreground: Color(0xFFEAB4C4), surface: Color(0xFF402C36), border: Color(0xFF664855)),
+    WenyouLevelTier(id: 'berry', minimum: 8, maximum: 9, foreground: Color(0xFFF8B1C3), surface: Color(0xFF472D38), border: Color(0xFF714958)),
   ];
   static WenyouLevelTier? resolve(int level) {
     if (level < 1) return null;

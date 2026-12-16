@@ -470,15 +470,23 @@ for (const [mode, palette] of themePalettes) {
   }
 }
 
-const expectedLevelRanges = [[1, 1], [2, 3], [4, 5], [6, 7], [8, 9]];
-for (const [mode, tiers] of [["light", elements.metadata.level.tiers], ["dark", contract.themes.dark.levelTiers]]) {
+const expectedLevelRanges = [["mist", 1, 1], ["peach", 2, 3], ["rose", 4, 5], ["coral", 6, 7], ["berry", 8, 9]];
+for (const [mode, palette] of themePalettes) {
+  const tiers = mode === "light" ? elements.metadata.level.tiers : contract.themes.dark.levelTiers;
+  const track = palette[contract.experiences.controls.progress.track];
   for (const [index, tier] of tiers.entries()) {
-    const [minimum, maximum] = expectedLevelRanges[index];
-    if (tier.minimum !== minimum || tier.maximum !== maximum) {
-      failures.push(`${mode} 等级色阶 ${tier.id} 未覆盖审定范围 ${minimum}-${maximum}`);
+    const [id, minimum, maximum] = expectedLevelRanges[index];
+    if (tier.id !== id || tier.minimum !== minimum || tier.maximum !== maximum) {
+      failures.push(`${mode} 等级色阶须保留兼容标识 ${id} 与范围 ${minimum}–${maximum}`);
     }
     if (contrast(tier.surface, tier.foreground) < contract.accessibility.contrast.normalText) {
       failures.push(`${mode} 等级色阶 ${tier.id} 未达到普通文字对比度要求`);
+    }
+    if (contrast(track, tier.foreground) < contract.accessibility.contrast.nonText) {
+      failures.push(`${mode} 等级色阶 ${tier.id} 的经验条填充与轨道对比度不足`);
+    }
+    if ((mode === "light") !== (luminance(tier.surface) > luminance(tier.foreground))) {
+      failures.push(`${mode} 等级色阶 ${tier.id} 不应反转徽标底色与文字的明暗关系`);
     }
   }
 }
