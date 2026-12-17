@@ -120,9 +120,10 @@ test("每项验收有前置条件、动作、观察结果及明确的消费者�
 test("生产者镜像固定完整实现与初始契约，不手改已提交来源", () => {
   assert.equal(fixture.source, "./fixtures/thread-export/source.json");
   assert.equal(source.repository, "morenk/wenyousite-backend");
-  assert.equal(source.commit, "74385a5dfbf79c25308f1d3ab027ad25bd5d0785");
+  assert.equal(source.commit, "fe8bab7a7d64c661136ad87ada41c0c3d14ead50");
+  assert.equal(source.initialImplementation, "74385a5dfbf79c25308f1d3ab027ad25bd5d0785");
   assert.equal(source.contractCommit, "56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8");
-  assert.equal(source.apiVersion, "5.45.0-dev.20261207.1");
+  assert.equal(source.apiVersion, "5.46.0-dev.20261217.1");
   assert.equal(producer.apiContractVersion, source.apiVersion);
   assert.deepEqual(source.unchangedFromContract, ["contracts/openapi.json", "contracts/thread-export-v1-fixtures.json"]);
   assert.deepEqual(Object.keys(source.files).sort(), ["thread-export-v1-fixtures.json", "thread-export.md"]);

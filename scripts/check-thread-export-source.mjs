@@ -15,7 +15,8 @@ const verifyDigest = (bytes, expected, label) => {
   assert.equal(createHash("sha256").update(bytes).digest("hex"), expected.sha256, `${label} SHA-256 不符`);
 };
 
-git(["merge-base", "--is-ancestor", source.contractCommit, source.commit]);
+git(["merge-base", "--is-ancestor", source.contractCommit, source.initialImplementation]);
+git(["merge-base", "--is-ancestor", source.initialImplementation, source.commit]);
 for (const [name, entry] of Object.entries(source.files)) {
   const upstream = committedFile(source.commit, entry.sourcePath);
   verifyDigest(upstream, entry, entry.sourcePath);
@@ -36,8 +37,15 @@ for (const [name, entry] of Object.entries(source.projections)) {
   assert.deepEqual(readFileSync(new URL(name, fixtureRoot)), expected, `${name} 偏离固定提交投影`);
 }
 for (const path of source.unchangedFromContract) {
-  assert.deepEqual(committedFile(source.contractCommit, path), committedFile(source.commit, path), `${path} 已偏离初始契约提交`);
+  assert.deepEqual(committedFile(source.contractCommit, path), committedFile(source.initialImplementation, path), `${path} 已偏离初始契约提交`);
 }
+const original = JSON.parse(committedFile(source.initialImplementation, "contracts/openapi.json"));
+const integrated = JSON.parse(committedFile(source.commit, "contracts/openapi.json"));
+const endpoint = "/api/v1/threads/{id}/export";
+assert.deepEqual(integrated.paths[endpoint].post, original.paths[endpoint].post);
+assert.deepEqual(integrated.components.schemas.ThreadExportDto, original.components.schemas.ThreadExportDto);
+const fixture = (commit) => JSON.parse(committedFile(commit, "contracts/thread-export-v1-fixtures.json"));
+assert.deepEqual(fixture(source.commit), { ...fixture(source.initialImplementation), apiContractVersion: source.apiVersion });
 for (const [path, entry] of Object.entries(source.references)) {
   verifyDigest(committedFile(source.commit, path), entry, path);
 }

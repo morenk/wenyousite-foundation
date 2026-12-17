@@ -1,7 +1,7 @@
 {
   "$schema": "./foundation.schema.json",
   "schemaVersion": 3,
-  "version": "7.6.0",
+  "version": "7.6.1",
   "identity": {
     "subject": "多人文字共同创作社区",
     "keywords": ["温暖", "轻快", "社区感", "圆润", "信息清楚"],
@@ -95,11 +95,11 @@
         "categoryRpgSoft": "#3B2936"
       },
       "levelTiers": [
-        { "id": "mist", "minimum": 1, "maximum": 1, "foreground": "#B8AEBC", "surface": "#2A232F", "border": "#4A404F" },
-        { "id": "peach", "minimum": 2, "maximum": 3, "foreground": "#E6B9A8", "surface": "#3A2926", "border": "#68483F" },
-        { "id": "rose", "minimum": 4, "maximum": 5, "foreground": "#F0B0C0", "surface": "#43272F", "border": "#754151" },
-        { "id": "coral", "minimum": 6, "maximum": 7, "foreground": "#FFD6DE", "surface": "#713847", "border": "#A95A6C" },
-        { "id": "berry", "minimum": 8, "maximum": 9, "foreground": "#FFF0F6", "surface": "#8E3F62", "border": "#C7678F" }
+        { "id": "mist", "minimum": 1, "maximum": 1, "foreground": "#BEBBC5", "surface": "#2B2930", "border": "#45424C" },
+        { "id": "peach", "minimum": 2, "maximum": 3, "foreground": "#CDB9C4", "surface": "#322A32", "border": "#50444F" },
+        { "id": "rose", "minimum": 4, "maximum": 5, "foreground": "#DCB7C4", "surface": "#392B34", "border": "#5B4652" },
+        { "id": "coral", "minimum": 6, "maximum": 7, "foreground": "#EAB4C4", "surface": "#402C36", "border": "#664855" },
+        { "id": "berry", "minimum": 8, "maximum": 9, "foreground": "#F8B1C3", "surface": "#472D38", "border": "#714958" }
       ],
       "web": {
         "shadows": {
@@ -870,11 +870,11 @@
           "invalidBehavior": "hidden",
           "futureLevelBehavior": "highest-tier",
           "tiers": [
-            { "id": "mist", "minimum": 1, "maximum": 1, "foreground": "#6D6775", "surface": "#F7F5F8", "border": "#E8E3EB" },
-            { "id": "peach", "minimum": 2, "maximum": 3, "foreground": "#765346", "surface": "#FBE9E2", "border": "#F2CFC3" },
-            { "id": "rose", "minimum": 4, "maximum": 5, "foreground": "#784653", "surface": "#F8D9DF", "border": "#EEBBC5" },
-            { "id": "coral", "minimum": 6, "maximum": 7, "foreground": "#5F2935", "surface": "#EE9AAA", "border": "#D96F84" },
-            { "id": "berry", "minimum": 8, "maximum": 9, "foreground": "#FFFFFF", "surface": "#922F50", "border": "#7B2442" }
+            { "id": "mist", "minimum": 1, "maximum": 1, "foreground": "#676570", "surface": "#F5F5F7", "border": "#E3E2E7" },
+            { "id": "peach", "minimum": 2, "maximum": 3, "foreground": "#735F6C", "surface": "#F7F2F5", "border": "#E9DDE3" },
+            { "id": "rose", "minimum": 4, "maximum": 5, "foreground": "#7E5868", "surface": "#FAEEF2", "border": "#EFD8E0" },
+            { "id": "coral", "minimum": 6, "maximum": 7, "foreground": "#895165", "surface": "#FCE9EF", "border": "#F4D2DD" },
+            { "id": "berry", "minimum": 8, "maximum": 9, "foreground": "#944962", "surface": "#FFE4EC", "border": "#FACDDA" }
           ]
         },
         "unreadCount": {

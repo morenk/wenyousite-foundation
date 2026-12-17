@@ -4,7 +4,7 @@
 
 本规范只定义 Web 与 Mobile 的帖子导出体验和跨仓验收责任。Backend 拥有导出 HTTP、可见性判断、归档内容、Markdown 解析、资源访问及许可处理；Foundation 不另建 DTO、导出器、字体目录或资源下载通道。
 
-治理已交接 Backend 契约提交 `56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8`，本规范固定完整实现提交 `74385a5dfbf79c25308f1d3ab027ad25bd5d0785`，OpenAPI 版本 `5.45.0-dev.20261207.1`。已核对两者的 `contracts/openapi.json` 和 `contracts/thread-export-v1-fixtures.json` 原字节一致；实现提交的[生产者规范](https://github.com/morenk/wenyousite-backend/blob/74385a5dfbf79c25308f1d3ab027ad25bd5d0785/docs/thread-export.md)补齐 HTML 运行时、媒体、字体和隔离验证入口，已解除首个契约提交的 503 占位。固定已推送实现不等于已合并、部署或通过消费者验收。
+治理已交接 Backend 契约提交 `56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8`，本规范固定完整实现提交 `fe8bab7a7d64c661136ad87ada41c0c3d14ead50`，OpenAPI 版本 `5.46.0-dev.20261217.1`。初始实现 `74385a5dfbf79c25308f1d3ab027ad25bd5d0785` 与首个契约提交的 `contracts/openapi.json` 和 `contracts/thread-export-v1-fixtures.json` 原字节一致。整合版保留通知接口，导出操作和请求模型不变。整合提交的[生产者规范](https://github.com/morenk/wenyousite-backend/blob/fe8bab7a7d64c661136ad87ada41c0c3d14ead50/docs/thread-export.md)补齐 HTML 运行时、媒体、字体和隔离验证入口，已解除首个契约提交的 503 占位。固定已推送实现不等于已合并、部署或通过消费者验收。
 
 [来源清单](../tests/fixtures/thread-export/source.json)记录完整实现 SHA、契约 SHA、文件字节数与 SHA-256；[生产者夹具](../tests/fixtures/thread-export/thread-export-v1-fixtures.json)和[生产者规范镜像](../tests/fixtures/thread-export/thread-export.md)保持原字节。[OpenAPI 投影](../tests/fixtures/thread-export/openapi-projection.json)仅保存导出 operation、版本及其 Schema／响应头／认证依赖的完整 JSON Pointer 值，不改写字段，原 OpenAPI 摘要另行保留。消费者仍从同一 Backend 提交同步自己的 API，不把投影作为另一套可发布 OpenAPI。
 

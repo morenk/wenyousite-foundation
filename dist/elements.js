@@ -305,41 +305,41 @@ export const METADATA_ELEMENT_STYLES = Object.freeze({
         "id": "mist",
         "minimum": 1,
         "maximum": 1,
-        "foreground": "#6D6775",
-        "surface": "#F7F5F8",
-        "border": "#E8E3EB"
+        "foreground": "#676570",
+        "surface": "#F5F5F7",
+        "border": "#E3E2E7"
       },
       {
         "id": "peach",
         "minimum": 2,
         "maximum": 3,
-        "foreground": "#765346",
-        "surface": "#FBE9E2",
-        "border": "#F2CFC3"
+        "foreground": "#735F6C",
+        "surface": "#F7F2F5",
+        "border": "#E9DDE3"
       },
       {
         "id": "rose",
         "minimum": 4,
         "maximum": 5,
-        "foreground": "#784653",
-        "surface": "#F8D9DF",
-        "border": "#EEBBC5"
+        "foreground": "#7E5868",
+        "surface": "#FAEEF2",
+        "border": "#EFD8E0"
       },
       {
         "id": "coral",
         "minimum": 6,
         "maximum": 7,
-        "foreground": "#5F2935",
-        "surface": "#EE9AAA",
-        "border": "#D96F84"
+        "foreground": "#895165",
+        "surface": "#FCE9EF",
+        "border": "#F4D2DD"
       },
       {
         "id": "berry",
         "minimum": 8,
         "maximum": 9,
-        "foreground": "#FFFFFF",
-        "surface": "#922F50",
-        "border": "#7B2442"
+        "foreground": "#944962",
+        "surface": "#FFE4EC",
+        "border": "#FACDDA"
       }
     ]
   },

@@ -1,25 +1,25 @@
 {
   "repository": "morenk/wenyousite-backend",
-  "commit": "74385a5dfbf79c25308f1d3ab027ad25bd5d0785",
+  "commit": "fe8bab7a7d64c661136ad87ada41c0c3d14ead50",
   "contractCommit": "56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8",
-  "apiVersion": "5.45.0-dev.20261207.1",
+  "apiVersion": "5.46.0-dev.20261217.1",
   "files": {
     "thread-export-v1-fixtures.json": {
       "sourcePath": "contracts/thread-export-v1-fixtures.json",
       "bytes": 778,
-      "sha256": "6511ce82b7c6b9c57ff2dfbb3101c9ecd7ee5b0ba077ade0b6c6ca09e3899499"
+      "sha256": "0be43af9095b22164a3a53c131fa91254136f496e41928454fbe4f8929fbdba6"
     },
     "thread-export.md": {
       "sourcePath": "docs/thread-export.md",
       "bytes": 4223,
-      "sha256": "39d51cf10962e0d0a87e459162c9d6787893f6c635f8c0a94a1706285e5f4ea0"
+      "sha256": "205aad6f17884cf20b445ed832670177f4e83f378770c44105ec26e5847675a0"
     }
   },
   "projections": {
     "openapi-projection.json": {
       "sourcePath": "contracts/openapi.json",
-      "sourceBytes": 1820238,
-      "sourceSha256": "d67b96fb9c0fa09a97cb991f6ea01e9869bf1ba1d32f9164b894140199293e09",
+      "sourceBytes": 1827533,
+      "sourceSha256": "860846386edee795ed2fc90d74885138673d5274675a48b707adc53b0e9990b8",
       "format": "json-pointer-map-utf8-2space-lf",
       "pointers": [
         "/openapi",
@@ -34,7 +34,7 @@
         "/components/securitySchemes/bearer"
       ],
       "bytes": 16044,
-      "sha256": "498d3dfbb7c636cf8ae2840ce3b4b4aaab14c3eeb93eca65edc53931a98eaf2e"
+      "sha256": "dc1b3eb779814455b2d0c3d630b9ff0aab0f0c650c531ae8b66f4f14bfea303a"
     }
   },
   "unchangedFromContract": [
@@ -62,5 +62,6 @@
       "bytes": 7314,
       "sha256": "9c503cf93d339be01cfe8afed780e4b6961424744b06763dc0274a6b948f6ddf"
     }
-  }
+  },
+  "initialImplementation": "74385a5dfbf79c25308f1d3ab027ad25bd5d0785"
 }
