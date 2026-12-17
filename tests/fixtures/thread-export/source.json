@@ -1,0 +1,67 @@
+{
+  "repository": "morenk/wenyousite-backend",
+  "commit": "fe8bab7a7d64c661136ad87ada41c0c3d14ead50",
+  "contractCommit": "56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8",
+  "apiVersion": "5.46.0-dev.20261217.1",
+  "files": {
+    "thread-export-v1-fixtures.json": {
+      "sourcePath": "contracts/thread-export-v1-fixtures.json",
+      "bytes": 778,
+      "sha256": "0be43af9095b22164a3a53c131fa91254136f496e41928454fbe4f8929fbdba6"
+    },
+    "thread-export.md": {
+      "sourcePath": "docs/thread-export.md",
+      "bytes": 4223,
+      "sha256": "205aad6f17884cf20b445ed832670177f4e83f378770c44105ec26e5847675a0"
+    }
+  },
+  "projections": {
+    "openapi-projection.json": {
+      "sourcePath": "contracts/openapi.json",
+      "sourceBytes": 1827533,
+      "sourceSha256": "860846386edee795ed2fc90d74885138673d5274675a48b707adc53b0e9990b8",
+      "format": "json-pointer-map-utf8-2space-lf",
+      "pointers": [
+        "/openapi",
+        "/info/version",
+        "/paths/~1api~1v1~1threads~1{id}~1export/post",
+        "/components/schemas/ThreadExportDto",
+        "/components/schemas/ApiErrorEnvelope",
+        "/components/schemas/BusinessErrorCode",
+        "/components/headers/XRequestId",
+        "/components/headers/XApiContractVersion",
+        "/components/headers/RetryAfter",
+        "/components/securitySchemes/bearer"
+      ],
+      "bytes": 16044,
+      "sha256": "dc1b3eb779814455b2d0c3d630b9ff0aab0f0c650c531ae8b66f4f14bfea303a"
+    }
+  },
+  "unchangedFromContract": [
+    "contracts/openapi.json",
+    "contracts/thread-export-v1-fixtures.json"
+  ],
+  "references": {
+    "src/threads/thread-export-renderer.spec.ts": {
+      "bytes": 7527,
+      "sha256": "3c00bdcd3f26d8426e201db9e666c29083932a1eb937f3ef0a996b3a52c9ab7f"
+    },
+    "src/threads/thread-export.archive.spec.ts": {
+      "bytes": 11289,
+      "sha256": "36ee7687ace4f3f25a31dbc8f36900a78beee4df4257768ee5c4082f3356e888"
+    },
+    "src/threads/thread-export.service.spec.ts": {
+      "bytes": 11075,
+      "sha256": "5f57b05dde6c6a81456cf7bb3f8f2e68e99db3cb8d2dc20b554b0a26cc8e416c"
+    },
+    "src/threads/thread-export-font.service.spec.ts": {
+      "bytes": 5259,
+      "sha256": "8a24c958e4002153c63499a95debf9b99c272521fa6a4b4cd6407107fdfcbf77"
+    },
+    "scripts/thread-export.integration.ts": {
+      "bytes": 7314,
+      "sha256": "9c503cf93d339be01cfe8afed780e4b6961424744b06763dc0274a6b948f6ddf"
+    }
+  },
+  "initialImplementation": "74385a5dfbf79c25308f1d3ab027ad25bd5d0785"
+}

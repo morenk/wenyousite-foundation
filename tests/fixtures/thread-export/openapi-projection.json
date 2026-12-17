@@ -1,0 +1,598 @@
+{
+  "/openapi": "3.0.0",
+  "/info/version": "5.46.0-dev.20261217.1",
+  "/paths/~1api~1v1~1threads~1{id}~1export/post": {
+    "operationId": "threadsExport",
+    "parameters": [
+      {
+        "name": "id",
+        "required": true,
+        "in": "path",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "X-Markdown-Contract-Version",
+        "in": "header",
+        "required": false,
+        "description": "声明 6 以读取原始角色提及源和稳定目标投影；省略/低版本安全降级响应副本，不能回写 v6 正文。服务端全局 Markdown 仍为 5",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            6
+          ]
+        }
+      },
+      {
+        "name": "X-Text-Color-Version",
+        "in": "header",
+        "required": false,
+        "description": "声明 1 读取文本颜色原始源码；缺失只返回安全去色副本，不能覆盖彩色原文。",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            1
+          ]
+        }
+      },
+      {
+        "name": "X-Text-Font-Version",
+        "in": "header",
+        "required": false,
+        "description": "声明 2 读取 v1/v2 混合字体源；1 仅保留 v1，缺失去除两版字体。降级副本不能覆盖未支持字体的原文。颜色能力单独协商。",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ThreadExportDto"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "始终返回 ZIP：HTML 为同名 .html，TXT 为 .txt，MARKDOWN 为 .md，BOTH 仅 .md + .txt；可含 media/、fonts/、export-notes.txt；Markdown v6 请求保留 identity-sources.json",
+        "content": {
+          "application/zip": {
+            "schema": {
+              "type": "string",
+              "format": "binary"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      },
+      "400": {
+        "description": "导出选项格式不正确",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      },
+      "401": {
+        "description": "未登录",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      },
+      "403": {
+        "description": "无主题帖管理权限",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      },
+      "404": {
+        "description": "主题帖不存在、已删除或尚未发布",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      },
+      "413": {
+        "description": "超过 10000 条内容或 16 MiB 正文返回 code 413；图片超过 64 MiB 返回 code 41301（THREAD_EXPORT_MEDIA_LIMIT），仅此错误可提示 includeMedia=false 重试",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      },
+      "429": {
+        "description": "已有导出进行中或请求过于频繁",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/RetryAfter"
+          }
+        }
+      },
+      "default": {
+        "description": "未在此操作中单独列出的错误响应",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiErrorEnvelope"
+            }
+          }
+        },
+        "headers": {
+          "Vary": {
+            "description": "追加 X-Markdown-Contract-Version 、X-Text-Color-Version 与 X-Text-Font-Version，保留已有 Origin/Accept 等；缓存不得混用能力响应或会话",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/XRequestId"
+          },
+          "X-API-Contract-Version": {
+            "$ref": "#/components/headers/XApiContractVersion"
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "bearer": []
+      }
+    ],
+    "summary": "导出已发布主题帖档案 ZIP（仅 OWNER/COLLABORATOR）",
+    "tags": [
+      "Threads"
+    ],
+    "x-auth-mode": "authenticated"
+  },
+  "/components/schemas/ThreadExportDto": {
+    "type": "object",
+    "properties": {
+      "format": {
+        "type": "string",
+        "enum": [
+          "HTML",
+          "TXT",
+          "MARKDOWN",
+          "BOTH"
+        ],
+        "default": "BOTH",
+        "description": "ZIP 内正文格式：HTML、TXT、MARKDOWN；BOTH 仅指 Markdown + TXT。省略保持 BOTH，新客户端显式选择 HTML"
+      },
+      "includeAuthors": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否保留作者名"
+      },
+      "includeTimestamps": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否保留时间戳"
+      },
+      "includeFloorNumbers": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否保留楼层号"
+      },
+      "includeReplyTargets": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否保留回复目标"
+      },
+      "includeSourceLinks": {
+        "type": "boolean",
+        "default": false,
+        "description": "是否保留站内来源链接；邀请链接始终脱敏"
+      },
+      "includeMedia": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否将站内媒体打包到 ZIP"
+      }
+    }
+  },
+  "/components/schemas/ApiErrorEnvelope": {
+    "type": "object",
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "properties": {
+      "code": {
+        "$ref": "#/components/schemas/BusinessErrorCode"
+      },
+      "message": {
+        "type": "string"
+      },
+      "data": {
+        "type": "object",
+        "nullable": true,
+        "additionalProperties": false,
+        "example": null
+      }
+    }
+  },
+  "/components/schemas/BusinessErrorCode": {
+    "type": "integer",
+    "enum": [
+      0,
+      40000,
+      40001,
+      40002,
+      40003,
+      40004,
+      40005,
+      40006,
+      40007,
+      40008,
+      40009,
+      40010,
+      40011,
+      40012,
+      40013,
+      40014,
+      40015,
+      40016,
+      40017,
+      40018,
+      40019,
+      40020,
+      40021,
+      40100,
+      40101,
+      40102,
+      40103,
+      40104,
+      40105,
+      40106,
+      40108,
+      40109,
+      40110,
+      40111,
+      40112,
+      40113,
+      40114,
+      40115,
+      40116,
+      40117,
+      40118,
+      40119,
+      40120,
+      40300,
+      40301,
+      40302,
+      40303,
+      40304,
+      40305,
+      40306,
+      40307,
+      40308,
+      40309,
+      40310,
+      40400,
+      40401,
+      40402,
+      40403,
+      40404,
+      40405,
+      40406,
+      40407,
+      40408,
+      40409,
+      40410,
+      40411,
+      40412,
+      40413,
+      40414,
+      40415,
+      40416,
+      40417,
+      40418,
+      40419,
+      40900,
+      40901,
+      40902,
+      40903,
+      40904,
+      40905,
+      40906,
+      40907,
+      40908,
+      40909,
+      40910,
+      40911,
+      40912,
+      40913,
+      40914,
+      40915,
+      40916,
+      40917,
+      40918,
+      40919,
+      40920,
+      40921,
+      40922,
+      40923,
+      40926,
+      40924,
+      40925,
+      40927,
+      40928,
+      40929,
+      40930,
+      40931,
+      41001,
+      41301,
+      50301,
+      42900,
+      42901,
+      42902,
+      50000
+    ],
+    "description": "稳定业务错误码；名称和值来源于 ErrorCode",
+    "x-enum-varnames": [
+      "SUCCESS",
+      "VALIDATION_ERROR",
+      "BAD_REQUEST",
+      "OPTIMISTIC_LOCK_CONFLICT",
+      "INVALID_DICE_NOTATION",
+      "DICE_ROLL_LIMIT_EXCEEDED",
+      "INVALID_DIRECT_MESSAGE",
+      "INVALID_STICKER",
+      "INVALID_CURSOR",
+      "INVALID_WENYOU_AMOUNT",
+      "UNSUPPORTED_MARKDOWN_FORMAT",
+      "DISCUSSION_TARGET_FILTERED",
+      "RP_IDENTITY_CHANGED",
+      "RP_MENTION_CHANGED",
+      "RP_IDENTITY_LIMIT",
+      "MARKDOWN_CAPABILITY_REQUIRED",
+      "ROLE_MENTIONS_DISABLED",
+      "TEXT_COLOR_CAPABILITY_REQUIRED",
+      "TEXT_COLOR_DISABLED",
+      "INVALID_TEXT_COLOR",
+      "TEXT_FONT_CAPABILITY_REQUIRED",
+      "TEXT_FONT_DISABLED",
+      "INVALID_TEXT_FONT",
+      "UNAUTHORIZED",
+      "TOKEN_EXPIRED",
+      "TOKEN_INVALID",
+      "TOKEN_REVOKED",
+      "TOKEN_THEFT_DETECTED",
+      "ACCOUNT_LOCKED",
+      "ACCOUNT_DEACTIVATED",
+      "ACCOUNT_SUSPENDED",
+      "ACCOUNT_BANNED",
+      "LOGIN_FAILED",
+      "CODE_EXPIRED",
+      "CODE_INVALID",
+      "CODE_ATTEMPTS_EXCEEDED",
+      "NO_CODE_RECORD",
+      "SESSION_NOT_FOUND",
+      "WRONG_OLD_PASSWORD",
+      "ADMIN_SESSION_REQUIRED",
+      "ADMIN_SESSION_EXPIRED",
+      "ADMIN_CHALLENGE_INVALID",
+      "APPEAL_TOKEN_INVALID",
+      "FORBIDDEN",
+      "NOT_THREAD_OWNER",
+      "NOT_COLLABORATOR",
+      "NOT_PLAYER",
+      "CANNOT_MODERATE_OWNER",
+      "DIRECT_MESSAGE_BLOCKED",
+      "DIRECT_MESSAGE_NOT_ALLOWED",
+      "TIP_NOT_ALLOWED",
+      "ADMIN_REQUIRED",
+      "CANNOT_MODERATE_ADMIN",
+      "ADMIN_STEP_UP_REQUIRED",
+      "NOT_FOUND",
+      "USER_NOT_FOUND",
+      "THREAD_NOT_FOUND",
+      "POST_NOT_FOUND",
+      "SUBTHREAD_NOT_FOUND",
+      "DRAFT_NOT_FOUND",
+      "TAG_NOT_FOUND",
+      "SUBSCRIPTION_NOT_FOUND",
+      "INVITE_INVALID",
+      "MEDIA_NOT_FOUND",
+      "REPORT_NOT_FOUND",
+      "DIRECT_CONVERSATION_NOT_FOUND",
+      "DIRECT_MESSAGE_NOT_FOUND",
+      "STICKER_NOT_FOUND",
+      "THREAD_CATEGORY_NOT_FOUND",
+      "MOMENT_NOT_FOUND",
+      "MODERATION_CASE_NOT_FOUND",
+      "MODERATION_DECISION_NOT_FOUND",
+      "MODERATION_APPEAL_NOT_FOUND",
+      "MEDIA_OBJECT_MISSING",
+      "CONFLICT",
+      "EMAIL_ALREADY_REGISTERED",
+      "USERNAME_TAKEN",
+      "ALREADY_MEMBER",
+      "ALREADY_SUBSCRIBED",
+      "TAG_ALREADY_EXISTS",
+      "DIRECT_MESSAGE_REQUEST_PENDING",
+      "DIRECT_MESSAGE_REQUEST_DECLINED",
+      "DIRECT_MESSAGE_RECALL_EXPIRED",
+      "DIRECT_MESSAGE_MEDIA_ATTACHED",
+      "STICKER_LIMIT_REACHED",
+      "STICKER_COLLECTION_VERSION_CONFLICT",
+      "IDEMPOTENCY_KEY_REUSED",
+      "INSUFFICIENT_WENYOU",
+      "REPORT_ALREADY_PENDING",
+      "REPORT_ALREADY_HANDLED",
+      "CONTENT_STATE_CONFLICT",
+      "SANCTION_STATE_CONFLICT",
+      "THREAD_CATEGORY_ALREADY_EXISTS",
+      "TAXONOMY_STATE_CONFLICT",
+      "MODERATION_CASE_ALREADY_CLOSED",
+      "APPEAL_ALREADY_SUBMITTED",
+      "APPEAL_WINDOW_CLOSED",
+      "ADMIN_INVITE_CONFLICT",
+      "IMAGE_GALLERY_NOT_READY",
+      "REGISTRATION_PAUSED",
+      "CONTENT_WRITES_PAUSED",
+      "TEXT_FONT_CATALOG_CHANGED",
+      "TEXT_FONT_STATE_CONFLICT",
+      "TEXT_FONT_RIGHTS_REQUIRED",
+      "TEXT_FONT_SUBMISSION_CONFLICT",
+      "TEXT_FONT_LIST_CHANGED",
+      "TEXT_FONT_WITHDRAWN",
+      "THREAD_EXPORT_MEDIA_LIMIT",
+      "TEXT_FONT_UNAVAILABLE",
+      "RATE_LIMITED",
+      "AUDIO_ACTIVE_LIMIT",
+      "AUDIO_DAILY_BYTES_LIMIT",
+      "INTERNAL_ERROR"
+    ]
+  },
+  "/components/headers/XRequestId": {
+    "description": "请求跟踪 ID；可随崩溃报告记录，不得与凭证一同记录",
+    "schema": {
+      "type": "string"
+    }
+  },
+  "/components/headers/XApiContractVersion": {
+    "description": "处理该请求的 API 契约版本",
+    "schema": {
+      "type": "string"
+    }
+  },
+  "/components/headers/RetryAfter": {
+    "description": "建议客户端等待的秒数",
+    "schema": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "/components/securitySchemes/bearer": {
+    "scheme": "bearer",
+    "bearerFormat": "JWT",
+    "type": "http"
+  }
+}

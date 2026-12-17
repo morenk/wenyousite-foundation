@@ -1,5 +1,13 @@
 # Foundation 兼容登记
 
+## 导出帖子选项精简与来源同步
+
+- [共享规范](thread-export.md)固定 Web／Mobile 入口精确为“导出帖子”，仅展示 HTML／TXT／Markdown，默认 HTML；保留 ZIP 归档与 Markdown，新增离线完整样式阅读和易读 TXT 实录的验收要求。
+- 隐藏 BOTH 和旧内容／资源选项只涉及新界面，不代表删除旧请求字段、改变服务端缺省或 BOTH 语义。旧协议继续回归；未来删除仍须独立 PR 和完整治理证据。本次不迁移或清理历史内容、归档及资源。
+- Backend 拥有 HTTP、内容投影、可见性、资源与许可；固定完整实现 `fe8bab7a7d64c661136ad87ada41c0c3d14ead50`，OpenAPI `5.46.0-dev.20261217.1`。初始实现与首个契约提交 `56c1ecb0edb4e03f419b073f2eb7e4eb6c8af6a8` 的 OpenAPI／协议夹具原字节一致，HTML 已解除 503 占位，但不表示公网已支持。新增原字节夹具／规范镜像、最小 OpenAPI 投影及来源核验，不修改生产者 Schema。
+- 仅 413／41301 提供条件“不含图片重试”，普通 413、其他业务码和 429 不触发；v6 源清单、当前身份阅读投影与邀请脱敏保持。生产者 BusinessErrorCode 未枚举通用 413 的既有差异保留并显式登记，不能在 Foundation 私改上游契约。13 项共享用例保留原 11 个 ID，静态检查不代替真实导出、消费者保存或负责人视觉验收。
+- Mobile 应用层的 `ThreadArchiveFormat` 不属于 Foundation；本次只有共享文档和验收用例，无机器契约、Token、公开运行时、生成物或包版本变化，不创建 Tag／Release，不要求消费者升级 Foundation。界面可独立回滚，旧请求能力保留。
+
 ## 等级徽标色阶（7.6.1）
 
 - 两端保留 `mist`、`peach`、`rose`、`coral`、`berry` 五个兼容标识与现有 CSS 变量、TypeScript 类型和 Flutter 接口。无需迁移等级数据或修改协议。
