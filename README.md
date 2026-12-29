@@ -20,6 +20,7 @@
 - [全项目动效与加载语义](docs/motion.md)
 - [控件、内容与格式化呈现](docs/presentation.md)
 - [导航与界面语言契约](docs/navigation-language.md)
+- [登录、游客入口与连续使用](docs/experience-guidance.md)
 - [机器契约](contracts/foundation.v1.json)
 - [Codex 审美指导 Skill](skills/wenyou-design/SKILL.md)
 
